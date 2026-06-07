@@ -1,0 +1,114 @@
+==================
+Expression in text
+==================
+
+<p>Hello, {@name}!</p>
+
+---
+
+(document
+  (start_tag (tag_name))
+  (text)
+  (expression (expression_content))
+  (text)
+  (end_tag (tag_name)))
+
+==================
+Component with props
+==================
+
+<Card.Header title="Hi" count={Enum.count(@items)} />
+
+---
+
+(document
+  (start_tag
+    (component_name)
+    (attribute (attribute_name) (quoted_attribute_value (attribute_value)))
+    (attribute (attribute_name) (expression (expression_content)))))
+
+==================
+If / else / end block
+==================
+
+{%if @show?}a{%else}b{/if}
+
+---
+
+(document
+  (if_block (directive_start) (expression_content) (directive_end))
+  (text)
+  (else_directive)
+  (text)
+  (if_end))
+
+==================
+For block
+==================
+
+{%for item <- @items}<li>{item.name}</li>{/for}
+
+---
+
+(document
+  (for_block (directive_start) (expression_content) (directive_end))
+  (start_tag (tag_name))
+  (expression (expression_content))
+  (end_tag (tag_name))
+  (for_end))
+
+==================
+Event attribute
+==================
+
+<button $click={:save, id: 1}>Go</button>
+
+---
+
+(document
+  (start_tag
+    (tag_name)
+    (event_attribute (event_name) (expression (expression_content))))
+  (text)
+  (end_tag (tag_name)))
+
+==================
+Raw block
+==================
+
+{%raw}Content with {curly}{/raw}
+
+---
+
+(document
+  (raw_block (directive_start) (raw_directive_text) (directive_end)))
+
+==================
+Script element
+==================
+
+<script>const x = 1;</script>
+
+---
+
+(document
+  (script_element
+    (start_tag (tag_name))
+    (raw_text)
+    (end_tag (tag_name))))
+
+==================
+Escape sequences
+==================
+
+<p>\{not interpolated\}</p>
+
+---
+
+(document
+  (start_tag (tag_name))
+  (escape)
+  (text)
+  (text)
+  (escape)
+  (end_tag (tag_name)))

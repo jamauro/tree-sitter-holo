@@ -1,0 +1,18 @@
+{
+  "name": "tree-sitter-holo",
+  "version": "0.1.0",
+  "description": "HOLO template grammar for tree-sitter (Hologram framework)",
+  "license": "MIT",
+  "keywords": ["tree-sitter", "parser", "holo", "hologram", "elixir"],
+  "main": "bindings/node",
+  "tree-sitter": [
+    {
+      "scope": "text.holo",
+      "file-types": ["holo"],
+      "injection-regex": "^holo$"
+    }
+  ],
+  "devDependencies": {
+    "tree-sitter-cli": "^0.26.0"
+  }
+}

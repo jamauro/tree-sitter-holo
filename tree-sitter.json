@@ -1,0 +1,19 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "holo",
+      "scope": "text.holo",
+      "file-types": ["holo"],
+      "injection-regex": "^holo$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "HOLO template grammar for tree-sitter (Hologram framework)",
+    "links": {
+      "repository": "https://github.com/jamauro/tree-sitter-holo"
+    }
+  }
+}
